@@ -163,7 +163,7 @@ const CONFIG = {
   },
   contact: {
     email: "contacto@galeriacasanegra.com",
-    phone: "+52 951 501 8100",
+    phone: "9511131413",
     address: "San Bartolo Coyotepec, Oaxaca, México.",
     mapIframeUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3627.5320716176698!2d-96.70294179999999!3d16.9567099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85c73ce33990e623%3A0xc682faaaf5746100!2sGALERIA%20CASANEGRA!5e1!3m2!1ses-419!2sus!4v1784659216317!5m2!1ses-419!2sus"
   },
