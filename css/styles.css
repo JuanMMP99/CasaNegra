@@ -209,3 +209,11 @@
   .whatsapp-btn .btn-text { display: none !important; }
   .wa-popup { width: 285px; }
 }
+
+/* Asegura que los botones en la portada sean clickeables en móvil */
+.hero-section, 
+#ui-btn-plan, 
+#ui-btn-explore {
+  position: relative;
+  z-index: 10;
+}
