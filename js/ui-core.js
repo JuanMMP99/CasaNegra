@@ -110,7 +110,7 @@ const UICore = {
     document.getElementById('wa-btn-text-popup').textContent = isEs ? "Chatear Ahora" : "Chat Now";
     document.getElementById('wa-trigger-text').textContent = isEs ? "Escríbenos" : "Contact us";
 
-    let phone = "9515018100"; 
+    let phone = "9511131413"; 
     if (typeof CONFIG !== 'undefined' && CONFIG.contact && CONFIG.contact.phone) {
       phone = CONFIG.contact.phone;
     }
