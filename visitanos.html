@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visítanos | Galería Casa Negra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header></header>
+
+    <main style="padding-top: 140px" class="container">
+      <div class="row justify-content-center text-center mb-5 reveal-on-scroll">
+        <div class="col-lg-8">
+          <h1 id="ui-visit-title" class="font-editorial display-4"></h1>
+          <p id="ui-visit-subtitle" class="text-muted lead mt-2"></p>
+          <hr class="w-25 mx-auto my-4" style="border-color: var(--color-accent); border-width: 2px" />
+        </div>
+      </div>
+
+      <div class="row g-5 mb-5 reveal-on-scroll">
+        <!-- Formulario de Registro -->
+        <div class="col-lg-6">
+          <div class="p-4 p-md-5 border bg-white shadow-sm">
+            <h2 id="ui-form-title" class="font-editorial h3 mb-4"></h2>
+            
+            <div id="visit-alert" class="alert d-none mb-4" role="alert"></div>
+
+            <form id="visit-form">
+              <div class="mb-3">
+                <label for="userName" id="ui-label-name" class="form-label small text-uppercase tracking-wider text-muted fw-bold"></label>
+                <input type="text" class="form-control rounded-0 py-2" id="userName" required />
+              </div>
+              
+              <div class="mb-3">
+                <label for="userEmail" id="ui-label-email" class="form-label small text-uppercase tracking-wider text-muted fw-bold"></label>
+                <input type="email" class="form-control rounded-0 py-2" id="userEmail" required />
+              </div>
+              
+              <!-- Selección de Motivo de Visita -->
+              <div class="mb-3">
+                <label for="visitInterest" id="ui-label-interest" class="form-label small text-uppercase tracking-wider text-muted fw-bold"></label>
+                <select class="form-select rounded-0 py-2" id="visitInterest" required>
+                  <option value="proceso" id="ui-opt-process"></option>
+                  <option value="productos" id="ui-opt-products"></option>
+                  <option value="actividades" id="ui-opt-activities"></option>
+                </select>
+              </div>
+
+              <!-- Fecha y Hora -->
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="visitDate" id="ui-label-date" class="form-label small text-uppercase tracking-wider text-muted fw-bold"></label>
+                  <input type="date" class="form-control rounded-0 py-2" id="visitDate" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="visitTime" id="ui-label-time" class="form-label small text-uppercase tracking-wider text-muted fw-bold"></label>
+                  <input type="time" class="form-control rounded-0 py-2" id="visitTime" required />
+                </div>
+              </div>
+
+              <!-- Cantidad de personas -->
+              <div class="mb-4">
+                <label for="guestCount" id="ui-label-guests" class="form-label small text-uppercase tracking-wider text-muted fw-bold"></label>
+                <input type="number" min="1" max="15" value="2" class="form-control rounded-0 py-2" id="guestCount" required />
+              </div>
+
+              <button type="submit" id="ui-btn-submit" class="btn btn-editorial w-100"></button>
+              
+              <!-- Aviso en letras pequeñas -->
+              <p class="text-muted text-center mt-3 mb-0" style="font-size: 0.75rem;" id="ui-privacy-notice"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Ubicación e Información -->
+        <div class="col-lg-6">
+          <div class="p-4 p-md-5 border bg-white shadow-sm h-100 d-flex flex-column justify-content-between">
+            <div>
+              <h2 id="ui-loc-title" class="font-editorial h3 mb-4"></h2>
+              <p class="text-secondary mb-4" id="ui-contact-address"></p>
+              
+              <h3 id="ui-loc-contact" class="font-editorial h5 mb-3"></h3>
+              <p class="text-secondary mb-1"><i class="bi bi-telephone me-2"></i><span id="ui-contact-phone"></span></p>
+              <p class="text-secondary mb-4"><i class="bi bi-envelope me-2"></i><span id="ui-contact-email"></span></p>
+            </div>
+
+            <div class="map-box mt-4">
+              <iframe id="ui-map-iframe" src="" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-white border-top mt-5"></footer>
+    <script src="js/constants.js"></script>
+    <script src="js/ui-core.js"></script>
+    <script>
+      // Configurar fecha mínima obligatoria (A partir de mañana)
+      function setMinDate() {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const yyyy = tomorrow.getFullYear();
+        const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+        const dd = String(tomorrow.getDate()).padStart(2, '0');
+        const minDateStr = `${yyyy}-${mm}-${dd}`;
+        
+        const dateInput = document.getElementById("visitDate");
+        dateInput.min = minDateStr;
+      }
+
+      setMinDate();
+
+      document.addEventListener("langChanged", (e) => {
+        const lang = e.detail;
+        const data = CONFIG[lang].visitanos;
+
+        document.getElementById("ui-visit-title").textContent = data.title;
+        document.getElementById("ui-visit-subtitle").textContent = data.subtitle;
+        document.getElementById("ui-form-title").textContent = data.formTitle;
+        document.getElementById("ui-label-name").textContent = data.labelName;
+        document.getElementById("ui-label-email").textContent = data.labelEmail;
+        document.getElementById("ui-label-interest").textContent = data.labelInterest;
+        document.getElementById("ui-opt-process").textContent = data.optProcess;
+        document.getElementById("ui-opt-products").textContent = data.optProducts;
+        document.getElementById("ui-opt-activities").textContent = data.optActivities;
+        document.getElementById("ui-label-date").textContent = data.labelDate;
+        document.getElementById("ui-label-time").textContent = data.labelTime;
+        document.getElementById("ui-label-guests").textContent = data.labelGuests;
+        document.getElementById("ui-btn-submit").textContent = data.btnSubmit;
+        document.getElementById("ui-privacy-notice").textContent = data.privacyNotice;
+        document.getElementById("ui-loc-title").textContent = data.locTitle;
+        document.getElementById("ui-loc-contact").textContent = data.locContact;
+
+        document.getElementById("ui-contact-address").textContent = CONFIG.contact.address;
+        document.getElementById("ui-contact-phone").textContent = CONFIG.contact.phone;
+        document.getElementById("ui-contact-email").textContent = CONFIG.contact.email;
+        document.getElementById("ui-map-iframe").src = CONFIG.contact.mapIframeUrl;
+      });
+
+      document.getElementById("visit-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const lang = UICore.currentLang;
+        const data = CONFIG[lang].visitanos;
+
+        const name = document.getElementById("userName").value.trim();
+        const email = document.getElementById("userEmail").value.trim();
+        const dateStr = document.getElementById("visitDate").value;
+        const timeStr = document.getElementById("visitTime").value;
+
+        const alertBox = document.getElementById("visit-alert");
+
+        if (!name || !email || !dateStr || !timeStr) {
+          alertBox.className = "alert alert-danger mb-4";
+          alertBox.textContent = data.feedbackRequired;
+          alertBox.classList.remove("d-none");
+          return;
+        }
+
+        // Validación en JavaScript de la fecha (debe ser estricta a partir de mañana)
+        const selectedDate = new Date(dateStr + "T00:00:00");
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        if (selectedDate <= today) {
+          alertBox.className = "alert alert-danger mb-4";
+          alertBox.textContent = data.feedbackInvalidDate;
+          alertBox.classList.remove("d-none");
+          return;
+        }
+
+        alertBox.className = "alert alert-success mb-4";
+        alertBox.textContent = data.feedbackSuccess
+          .replace("{name}", name)
+          .replace("{date}", dateStr)
+          .replace("{time}", timeStr);
+        alertBox.classList.remove("d-none");
+
+        document.getElementById("visit-form").reset();
+        setMinDate(); // Re-aplicar el valor mínimo tras limpiar el formulario
+      });
+    </script>
+  </body>
+</html>
